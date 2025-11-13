@@ -1,0 +1,16 @@
+@import '~bootstrap/scss/bootstrap';
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafc;
+
+  .main-content {
+    flex: 1;
+    transition: margin-left 0.3s ease;
+  }
+
+  &.sidebar-collapsed app-sidebar {
+    width: 80px;
+  }
+}

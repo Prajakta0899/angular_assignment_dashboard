@@ -1,0 +1,10 @@
+<div class="layout" [class.sidebar-collapsed]="!sidebarOpen()">
+  <app-sidebar [collapsed]="!sidebarOpen()" (toggle)="toggleSidebar()"></app-sidebar>
+
+  <div class="main-content">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

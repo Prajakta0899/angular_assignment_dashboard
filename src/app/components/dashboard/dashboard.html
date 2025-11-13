@@ -1,0 +1,26 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex align-items-center mb-3 gap-3 flex-wrap">
+    <p-dropdown [options]="filters" [(ngModel)]="selectedFilter" placeholder="Select Filter"></p-dropdown>
+    <p-calendar [(ngModel)]="selectedDate" showIcon="true"></p-calendar>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let card of [1,2,3]">
+      <div class="card p-3 shadow-sm hover-card">
+        <h6>Metric {{card}}</h6>
+        <p class="mb-0">Value: {{100 * card}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-3 shadow-sm">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [xaxis]="chartOptions.xaxis"
+      [dataLabels]="chartOptions.dataLabels"
+      [stroke]="chartOptions.stroke"
+      [title]="chartOptions.title">
+    </apx-chart>
+  </div>
+</div>
